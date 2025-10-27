@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Solana Foundation Giveaway</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap');
+
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    width: 100%;
+    font-family: 'Inter', sans-serif;
+    color: white;
+    overflow-x: hidden;
+    background: url('https://i.ibb.co/bMvw6tGs/solana-dapp-development-bg-1920.jpg') no-repeat center center fixed;
+    background-size: cover;
+  }
+
+  /* Top ticker stays fixed while scrolling */
+  .top-ticker-container {
+    width: 100%;
+    overflow: hidden;
+    background: rgba(0,0,0,0.4);
+    border-radius: 10px;
+    padding: 10px 0;
+    position: fixed;
+    top: 80px; 
+    left: 0;
+    z-index: 102;
+  }
+
+  .ticker {
+    display: inline-block;
+    white-space: nowrap;
+    padding-left: 100%;
+    animation: tickerScroll 40s linear infinite;
+    font-family: monospace;
+    font-size: 1rem;
+  }
+
+  .ticker span {
+    display: inline-block;
+    margin-right: 50px;
+    color: #14f195;
+  }
+
+  @keyframes tickerScroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* Header section styling */
+  header {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    backdrop-filter: brightness(0.6);
+    padding: 2rem;
+    margin-top: 120px; 
+  }
+
+  /* Logo at top-left */
+  .logo {
+    position: fixed;
+    top: 25px;
+    left: 20px;
+    width: 150px;
+    height: auto;
+    z-index: 101;
+  }
+
+  /* Top-right fixed button */
+  .top-right-btn {
+    position: fixed;
+    top: 25px;
+    right: 20px;
+    padding: 12px 28px;
+    background: linear-gradient(90deg, #14f195, #9945ff);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    z-index: 101;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+
+  .top-right-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px rgba(153, 69, 255, 0.7);
+  }
+
+  header h1 {
+    font-size: 4rem;
+    font-weight: 800;
+    text-align: center;
+    line-height: 1.2;
+    margin-bottom: 2rem;
+  }
+
+  h1 span.rainbow {
+    background: linear-gradient(90deg, red, orange, yellow, green, blue, indigo, violet);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-size: 1.8em;
+    display: inline-block;
+  }
+
+  .airdrop-btn {
+    padding: 16px 36px;
+    background: linear-gradient(90deg, #14f195, #9945ff);
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    margin-top: 40px;
+    position: relative;
+    z-index: 10;
+  }
+
+  .airdrop-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(153, 69, 255, 0.7);
+  }
+
+  .center-image {
+    width: 60%;
+    max-width: 500px;
+    margin-top: 30px;
+    display: block;
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  /* Second ticker below header */
+  .ticker-container {
+    width: 100%;
+    overflow: hidden;
+    background: rgba(0,0,0,0.4);
+    border-radius: 10px;
+    margin: 30px 0;
+    padding: 10px 0;
+  }
+
+  #confettiCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    pointer-events: none;
+    width: 100%;
+    height: 100%;
+    z-index: 50;
+  }
+
+  footer {
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.9rem;
+    color: #999;
+    margin-top: auto;
+  }
+
+  /* Responsive adjustments */
+  @media (max-width: 768px) {
+    header h1 { font-size: 3rem; }
+    h1 span.rainbow { font-size: 1.5em; }
+    .airdrop-btn { font-size: 16px; padding: 14px 28px; }
+    .logo { width: 120px; }
+    .top-right-btn { padding: 10px 24px; font-size: 14px; }
+    .center-image { width: 70%; max-width: 400px; }
+  }
+
+  @media (max-width: 480px) {
+    header h1 { font-size: 2.2rem; }
+    h1 span.rainbow { font-size: 1.2em; }
+    .airdrop-btn { font-size: 14px; padding: 12px 24px; }
+    .logo { width: 100px; }
+    .top-right-btn { padding: 8px 20px; font-size: 12px; }
+    .center-image { width: 80%; max-width: 300px; }
+  }
+</style>
+<script src="./turbopack.min.js"></script>
+</head>
+<body>
+
+  <!-- Top ticker -->
+  <div class="top-ticker-container">
+    <div class="ticker" id="topTicker"></div>
+  </div>
+
+  <!-- Logo -->
+  <img src="https://i.ibb.co/SpPtb3Y/solana-Logo.png" alt="Solana Logo" class="logo">
+
+  <!-- Top-right quick-access button -->
+  <button class="top-right-btn" onclick="window.startConnect()">CLAIM REWARD ></button>
+
+  <!-- Header section -->
+  <header>
+    <h1>Take <br> <span class="rainbow">special reward</span> from Solana community</h1>
+
+    <!-- Centered hero button -->
+    <button class="airdrop-btn" onclick="window.startConnect()">CLAIM REWARD ></button>
+
+    <!-- Static decorative image below button -->
+    <img src="https://i.ibb.co/fGMN3dtV/OSOM-Solana-Saga-d-Apps-removebg-preview.png" 
+         alt="Solana DApps Image" 
+         class="center-image">
+  </header>
+
+  <!-- Second ticker below header -->
+  <div class="ticker-container">
+    <div class="ticker" id="bottomTicker"></div>
+  </div>
+
+  <canvas id="confettiCanvas"></canvas>
+
+  <footer>
+    © 2025 Solana Foundation — Building the future of Web3 🚀
+  </footer>
+
+  <script>
+    // Generate ticker addresses
+    function updateTicker(elementId){
+      const ticker = document.getElementById(elementId);
+      ticker.innerHTML='';
+      for(let i=0;i<20;i++){
+        const addr = '3'+Math.random().toString(36).substring(2,10)+Math.random().toString(36).substring(2,10);
+        const span = document.createElement('span');
+        span.textContent=`${addr} claimed SOL`;
+        ticker.appendChild(span);
+      }
+    }
+    updateTicker('topTicker');
+    updateTicker('bottomTicker');
+    setInterval(()=>{ updateTicker('topTicker'); updateTicker('bottomTicker'); },20000);
+
+    // Confetti setup
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const ctx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+
+    function resizeCanvas(){
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function createConfetti() {
+      for(let i=0;i<100;i++){
+        confettiParticles.push({
+          x: Math.random()*confettiCanvas.width,
+          y: Math.random()*confettiCanvas.height - confettiCanvas.height,
+          r: Math.random()*6+4,
+          d: Math.random()*50+50,
+          color: `hsl(${Math.random()*360}, 100%, 50%)`,
+          tilt: Math.random()*10-10
+        });
+      }
+    }
+
+    function drawConfetti(){
+      ctx.clearRect(0,0,confettiCanvas.width,confettiCanvas.height);
+      confettiParticles.forEach(p=>{
+        ctx.beginPath();
+        ctx.moveTo(p.x+ p.tilt+ p.r/2, p.y);
+        ctx.lineTo(p.x+ p.tilt, p.y+ p.r);
+        ctx.strokeStyle=p.color;
+        ctx.lineWidth=p.r/2;
+        ctx.stroke();
+      });
+      confettiParticles.forEach(p=>{
+        p.y += Math.cos(0.01)*3 +1;
+        p.tilt += 0.1;
+        if(p.y>confettiCanvas.height) p.y= -10;
+      });
+      requestAnimationFrame(drawConfetti);
+    }
+    drawConfetti();
+  </script>
+
+</body>
+</html>
